@@ -1,4 +1,4 @@
-import {React, useState} from "react";
+import {React} from "react";
 import BugList from "./BugList.js";
 
 export default function Bugs(){
@@ -146,12 +146,10 @@ export default function Bugs(){
         },
     ];
 
-    const [bugData, setBugData]= useState(bugArray);
-
     return(
         <div>
             <div className="title"><h1>Bugs</h1></div>
-            <BugList  bugInfo={bugData} />
+            <BugList  bugInfo={bugArray} />
         </div>
         
     )
