@@ -718,9 +718,9 @@ ion-icon{
   #bug-nav, #fish-nav{
     position:relative;
   }
-  .fish-container.fish-not-found{
+  /* .fish-container.fish-not-found{
     display:none;
-  }
+  } */
   h1{
     font-size: 30px;
     margin-left: 70px;

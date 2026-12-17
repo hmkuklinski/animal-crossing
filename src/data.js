@@ -649,12 +649,7 @@ const fishArray=[
         imageUrl: fishBaseDir + "spotted-garden-eel.png",
         status: "not-found"
     },
-    {
-        name:"Squid",
-        description:"",
-        imageUrl: fishBaseDir + "squid.png",
-        status: "not-found"
-    },
+
     {
         name:"Stringfish",
         description:"",

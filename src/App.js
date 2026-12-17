@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 //for linking the routes (the different components/ "pages")
 import { Routes, Route, Link } from 'react-router-dom';
 import Villager from './villager';
 import Flowers from './flowers';
 import Island from './island';
 import Fishes from './Fishes.js';
+import FishesPagination from './FishesPagination.js';
 import Bugs from './Bugs.js';
 import Photos from './Photos.js';
 import Message from './Message.js';
@@ -12,6 +13,21 @@ import './App.css';
 
 function App() {
   const [showOptions, setShowOptions] = useState(false);
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    function handleResize() {
+      setWidth(window.innerWidth);
+    }
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  const fishPage = width < 462 ? <FishesPagination />  : <Fishes />;
 
   // Function to toggle the display of options
   function displayOptions() {
@@ -96,7 +112,7 @@ function App() {
         <Route path="/" element={<Villager />} />
         <Route path="/player" element={<Island />} />
         <Route path="/flowers" element={<Flowers />} />
-        <Route path="/fish" element={<Fishes />} />
+        <Route path="/fish" element={fishPage} />
         <Route path="/bugs" element={<Bugs />} />
         <Route path="/photos" element={<Photos />} />
         <Route path="/message" element={<Message />} />
