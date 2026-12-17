@@ -8,6 +8,17 @@
   height: auto;
   z-index: -1; /* Keeps the background behind all other content */
 }
+:root{
+  --main-text-color: whitesmoke;
+  --light-green: #a4dda2;
+  --dark-green: rgba(3, 59, 3, 0.363);
+  --fish-background: #2c9860;
+  --nav-hover-hint: rgb(85, 67, 35);
+  --message-submit: #dbd832;
+  --message-submit-hover: #dfb019;
+  --message-fauna: #F4A460;
+  --message-board: #8B4513;
+}
 
 img {
   height: 200px;
@@ -28,11 +39,11 @@ ul{
 .hover-info h3{
   font-size: 18px;
   font-weight: 550;
-  color: whitesmoke;
+  color: var(--main-text-color);
 }
 
 h1, h2, h3{
-  color: whitesmoke;
+  color: var(--main-text-color);
   margin: 3px;
 }
 
@@ -42,7 +53,7 @@ h2, h3{
 }
 
 .main-title, .flower-title h2, .bug-title{
-  color:whitesmoke;
+  color:var(--main-text-color);
 }
 
 
@@ -165,7 +176,7 @@ h2, h3{
 ion-icon{
   height: 30px;
   width: 30px;
-  color: whitesmoke;
+  color: var(--main-text-color);
   cursor:pointer;
 }
 
@@ -193,7 +204,7 @@ ion-icon{
   margin: 8px;
   padding: 3px;
   border-radius: 12px;
-  background-color: #a4dda2;
+  background-color: var(--light-green);
 }
 
 .player{
@@ -262,7 +273,7 @@ ion-icon{
 .flowers{
   flex-wrap:wrap;
   padding: 6px;
-  background-color: #a4dda2;
+  background-color: var(--light-green);
   border-radius:12px;
   min-width: 250px;
   width: 80%;
@@ -327,7 +338,7 @@ ion-icon{
 .info{
   visibility: hidden;
   width: 200px;
-  background-color: rgb(85, 67, 35);
+  background-color: var(--nav-hover-hint);
   color: white;
   text-align: center;
   border-radius: 6px;
@@ -369,74 +380,87 @@ ion-icon{
 
 
 /*---------------------fish -------------------------*/
-.fish-container{
-  border-radius: 12px;
-  margin: 5px;
-  padding: 6px;
-  width: 50%;
-  height: 275px;
-  flex:1;
-  max-width: 300px;
-}
-
 /* gives the fish name and description*/
-.fish-info, .bug-info{
-  background-color:rgba(226, 219, 219, 0.5);
-  border-radius: 12px;
-}
-.fish-info{
-  height: 105px;
-  font-size: 13px;
-}
-.bug-info h3, .fish-info h3{
-  color:whitesmoke;
-}
 
+.bug-info h3, .fish-info h3{
+  color:var(--main-text-color);
+}
+/* 
 .fishes-container{
   margin: 5px;
   border-radius: 12px;
   padding: 3px;
   height: auto 0;
-}
+} */
 
 .fish-list{
   display:flex;
   align-items: center;
   justify-content: center;
   flex-direction: row;
-  max-width: 80%;
-  margin-left: 60px;
+  max-width: 100%;
+  margin-left: 70px;
   flex-wrap:wrap;
   height:auto;
   min-height: 600px;
   width: auto;
+  background-color: var(--fish-background);
 }
 
 .fish-pic [img]{
-  height: 150px;
-  width: 250px;
+  height: 140px;
+  width: 240px;
 }
 .fish-pic{
-  height: 150px;
+  height: 140px;
+  margin-bottom: 15px;
 }
 .fish-info{
-  background-color: rgba(3, 59, 3, 0.363);
-  color:whitesmoke;
+  color:var(--main-text-color);
   padding: 2px 7px;
 }
 .fish-info h3{
-  font-size: 25px;
-  text-decoration:underline;
+  font-size: 22px;
+}
+
+.fish-container.fish-not-found img{
+  filter:grayscale(100%);
+}
+
+#fish-nav {
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  max-width: 85%;
+  margin-left: 70px;
+  padding-left: 0px;
+  justify-content: flex-start;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+#fish-nav::-webkit-scrollbar {
+  display: none;
+}
+
+#fish-nav .page-selection {
+  flex: 0 0 auto;
+  padding: 5px;
+  
 }
 
 /* ----------------------------Bug container  ------------------------------*/
-.all-bug-container{
+.all-bug-container, .fishes-container{
   padding: 10px;
   margin: 0px;
   height: auto 0;
 }
 
-.bug-container{
+.bug-container, .fish-container{
   height: 230px;
   width: 200px;
   margin: 20px;
@@ -453,17 +477,20 @@ ion-icon{
 .bug-list{
   flex-wrap:wrap;
   width: 90%;
+  background-color: var(--fish-background);
+  border-radius:12px;
 }
 #bug-nav, #fish-nav{
   position: relative;
   bottom: 0px;
   width: 100%;
 }
-.bug-info{
-  background-color:rgba(27, 116, 61, 0.5);
+.bug-info, .fish-info{
+  background-color:var(--dark-green);
   height: 50px;
   padding: 3px;
   margin-top: 15px;
+  border-radius: 12px;
 }
 
 
@@ -507,12 +534,12 @@ ion-icon{
   height: 50px;
   width: 150px;
   border-radius: 12px;
-  background-color: #dbd832;
+  background-color: var(--message-submit);
   border:none;
   cursor:pointer;
 }
 .message-form button:hover{
-  background-color:#dfb019;
+  background-color:var(--message-submit-hover);
 }
 /* --------message board -------------*/
 .message-board-container{
@@ -530,13 +557,13 @@ ion-icon{
   overflow-y:auto;
   overflow-x: hidden;
   height:auto;
-  background-color: #8B4513;
+  background-color: var(--message-board);
   position: absolute;
   top: 50px;
   left: 100px;
   /* Firefox scrollbar color */
   scrollbar-width: thin; 
-  scrollbar-color: #8B4513 #F4A460; 
+  scrollbar-color: var(--message-board) var(--message-fauna); 
 }
 
 
@@ -545,7 +572,7 @@ ion-icon{
 }
 
 .message-board-container::-webkit-scrollbar-track {
-    background: #F4A460;
+    background: var(--message-fauna);
     border-radius: 12px; 
 }
 .message-board-title{
@@ -572,7 +599,7 @@ ion-icon{
   width: 90%;
 }
 .message-text{
-  background-color:#F4A460;
+  background-color:var(--message-fauna);
   border-radius: 12px;
   display:flex;
   align-items: center;
@@ -589,17 +616,17 @@ ion-icon{
   /* position: absolute;
   place-items:center; */
   bottom: 8px;
-  background-color: #8B4513;
-  border: 2px solid #F4A460;
-  color:whitesmoke;
+  background-color: var(--message-board);
+  border: 2px solid var(--message-fauna);
+  color:var(--main-text-color);
   border-radius: 12px;
   height: 30px;
   width: 100px;
   cursor:pointer;
 }
 .btn-add-msg:hover{
-  background-color: #F4A460;
-  border: 2px solid #F4A460;
+  background-color: var(--message-fauna);
+  border: 2px solid var(--message-fauna);
   color:black;
 }
 .add-message{
@@ -622,7 +649,7 @@ ion-icon{
 }
 .image-container{
   width: 300px;
-  background-color: whitesmoke;
+  background-color: var(--main-text-color);
   margin: 15px;
   padding: 15px 15px 85px 15px;
 }
@@ -638,14 +665,14 @@ ion-icon{
   height: 40px;
   width: 320px;
   border-radius: 12px;
-  border: 1px solid whitesmoke;
+  border: 1px solid var(--main-text-color);
   padding: 8px;
-  background-color: #a4dda2;
+  background-color: var(--light-green);
   
   cursor:pointer;
 }
 .btn-type:hover{
-  background-color:whitesmoke;
+  background-color:var(--main-text-color);
 }
 .btn-type ion-icon{
   color:black;
@@ -667,6 +694,7 @@ ion-icon{
     left: 15px;
     top: 0;
   }
+
   .message-container{
     min-height: 400px;
   }
@@ -683,12 +711,22 @@ ion-icon{
   }
   .image-container{
     width: 300px;
-    background-color: whitesmoke;
+    background-color: var(--main-text-color);
     margin: 5px;
     padding: 10px 0px 55px 0px;
   }
   #bug-nav, #fish-nav{
     position:relative;
+  }
+  .fish-container.fish-not-found{
+    display:none;
+  }
+  h1{
+    font-size: 30px;
+    margin-left: 70px;
+  }
+  .all-bug-container{
+    margin-left: 70px;
   }
   
   /* .player-icon, .flower-icon, .island-rating, .home, .goal-icon,

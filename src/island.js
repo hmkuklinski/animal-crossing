@@ -2,7 +2,7 @@ export default function Island(){
     const player= (
         <div className="player-info">
             <div className="player">
-                <img src="https://izapislewska.weebly.com/uploads/4/9/8/6/49862713/passport.png" alt="player"></img>
+                <img src="/island/island.png" alt="island"></img>
             </div>
             <div className="player-text">
                <div className="player-name">

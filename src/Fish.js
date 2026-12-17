@@ -7,7 +7,7 @@ export default function Fish(props){
             <img className="fish-pic" src={props.imageUrl} alt={props.name}></img>
             <div className="fish-info">
                 <h3>{props.name}</h3>
-                <h4>{props.description}</h4>
+                {/* <h4>{props.description}</h4> */}
             </div>
         </div>
     );

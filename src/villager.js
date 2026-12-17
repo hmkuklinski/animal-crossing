@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 export default function Villager(){
 
     //img information for the villagers:
-    const cobbImg= <img src="cobbf.png" alt="Cobb"></img>;
-    const faunaImg= <img src="fauna.png" alt="Fauna"></img>;
-    const zuckerImg= <img src="zucker.png" alt="Zucker"></img>;
-    const juliaImg = <img src="julia.png" alt = "Julia"></img>;
-    const coachImg= <img src="coach.gif" alt="Coach"></img>;
-    const divaImg = <img src="https://dodo.ac/np/images/4/44/Diva_NH.png" alt="diva"></img>;
+    const cobbImg= <img src="/villagers/cobbf.png" alt="Cobb"></img>;
+    const faunaImg= <img src="/villagers/fauna.png" alt="Fauna"></img>;
+    const zuckerImg= <img src="/villagers/zucker.png" alt="Zucker"></img>;
+    const juliaImg = <img src="/villagers/julia.png" alt = "Julia"></img>;
+    const coachImg= <img src="/villagers/coach.gif" alt="Coach"></img>;
+    const divaImg = <img src="/villagers/diva.png" alt="diva"></img>;
 
     //array of the all villagers, with each entry holding respective villager information:5
     const villagers = [
