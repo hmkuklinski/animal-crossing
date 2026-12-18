@@ -83,7 +83,9 @@ export default function Villager(){
     }
 
     //to decide whether to use displayAll or individual scroll option:
-    const [scrollDisplay, setScrollDisplay] = useState(false);
+    const [scrollDisplay, setScrollDisplay] = useState(
+        () => window.innerWidth > 820
+    );
 
     //function to see how wide the window is:
     const checkWindow= function(){
@@ -92,7 +94,6 @@ export default function Villager(){
 
     //how to change the display:
     useEffect(() => {
-        checkWindow(); // call checkWindow function (what is size of window? --> set to scroll or displayall)
         window.addEventListener('resize', checkWindow); // add event listener so we can constantly check if window size changed
 
         // cleanup the event listener to avoid memory leaks
