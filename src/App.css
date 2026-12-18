@@ -8,6 +8,14 @@
   height: auto;
   z-index: -1; /* Keeps the background behind all other content */
 }
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  font-size: 18px;
+  opacity: 0.7;
+}
 :root{
   --main-text-color: whitesmoke;
   --light-green: #a4dda2;
@@ -282,6 +290,7 @@ ion-icon{
   height:300px;
 }
 
+
 .flower-img img{
   height: 50px;
   width: 50px;
@@ -291,7 +300,7 @@ ion-icon{
   display:flex;
   align-items: center;
   justify-content: center;
-  flex-direction: row;
+  flex-direction: column;
   margin: 20px;
   padding: 12px;
   height: 200px;
@@ -310,11 +319,25 @@ ion-icon{
   height: auto;
   width: 95%;
 }
-.flower-title h2{
+.flower-counter h3{
+  color: rgb(47, 47, 47);
+}
+.image-navigation{
+  width: 85%;
+}
+#flowers-cont{
+  margin-left: 20px;
+}
+#flowers-cont h1{
+  margin-left: 0px;
+  font-size: 40px;
+  padding: 5px;
+}
+/* .flower-title h2{
   writing-mode: vertical-rl;
   text-orientation: upright; 
   font-size: 20px;
-}
+} */
 /*-----------------settings/option container -----------------*/
 .options-container{
   position: fixed;
@@ -430,7 +453,7 @@ ion-icon{
   filter:grayscale(100%);
 }
 
-#fish-nav {
+#fish-nav , .image-container{
   display: flex;
   align-items: center;
   justify-content:center;
@@ -446,11 +469,11 @@ ion-icon{
   scrollbar-width: none;
 }
 
-#fish-nav::-webkit-scrollbar {
+#fish-nav::-webkit-scrollbar , .image-container::-webkit-scrollbar{
   display: none;
 }
 
-#fish-nav .page-selection {
+#fish-nav .page-selection , .image-container .page-selection {
   flex: 0 0 auto;
   padding: 5px;
   

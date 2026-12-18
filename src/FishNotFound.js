@@ -8,7 +8,8 @@ export default function FishNotFound(props){
             <div className="fish-info">
                 <h3>{props.name}</h3>
                 
-            </div><h4>Not Found</h4>
+            </div>
+            <h4>Not Found</h4>
         </div>
     );
 }

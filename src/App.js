@@ -1,20 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 //for linking the routes (the different components/ "pages")
-import { Routes, Route, Link } from 'react-router-dom';
-import Villager from './villager';
-import Flowers from './flowers';
-import Island from './island';
-import Fishes from './Fishes.js';
-import FishesPagination from './FishesPagination.js';
-import Bugs from './Bugs.js';
-import BugsPagination from './BugsPagination.js';
-import Photos from './Photos.js';
-import Message from './Message.js';
+import { Routes, Route, Link, useLocation} from 'react-router-dom';
 import './App.css';
+
+const Villager = lazy(() => import('./villager'));
+const Island = lazy(() => import('./island'));
+const Flowers = lazy(() => import('./flowers.js'));
+const FlowerPagination = lazy(() => import('./FlowerPagination.js'));
+const Fishes = lazy(() => import('./Fishes.js'));
+const FishesPagination = lazy(() => import('./FishesPagination.js'));
+const Bugs = lazy(() => import('./Bugs.js'));
+const BugsPagination = lazy(() => import('./BugsPagination.js'));
+const Photos = lazy(() => import('./Photos.js'));
+const Message = lazy(() => import('./Message.js'));
 
 function App() {
   const [showOptions, setShowOptions] = useState(false);
   const [width, setWidth] = useState(window.innerWidth);
+
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }, [location.pathname]);
 
   useEffect(() => {
     function handleResize() {
@@ -30,6 +41,7 @@ function App() {
 
   const fishPage = width < 462 ? <FishesPagination />  : <Fishes />;
   const bugPage = width < 462 ? <BugsPagination /> : <Bugs />;
+  const flowerPage = width < 462 ? <FlowerPagination /> : <Flowers />;
 
   // Function to toggle the display of options
   function displayOptions() {
@@ -110,15 +122,17 @@ function App() {
       {/* The Routes component to define the route paths
           ---> if Route path is "/path", then display element
       */}
-      <Routes>
-        <Route path="/" element={<Villager />} />
-        <Route path="/player" element={<Island />} />
-        <Route path="/flowers" element={<Flowers />} />
-        <Route path="/fish" element={fishPage} />
-        <Route path="/bugs" element={bugPage} />
-        <Route path="/photos" element={<Photos />} />
-        <Route path="/message" element={<Message />} />
-      </Routes>
+      <Suspense fallback={<div className="loading">Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<Villager />} />
+          <Route path="/player" element={<Island />} />
+          <Route path="/flowers" element={flowerPage} />
+          <Route path="/fish" element={fishPage} />
+          <Route path="/bugs" element={bugPage} />
+          <Route path="/photos" element={<Photos />} />
+          <Route path="/message" element={<Message />} />
+        </Routes>
+      </Suspense>
       {settings}
       {options}
     </div>
