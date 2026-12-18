@@ -7,8 +7,8 @@ export default function FishNotFound(props){
             <img className="fish-pic" src={props.imageUrl} alt={props.name}></img>
             <div className="fish-info">
                 <h3>{props.name}</h3>
-                <h4>Not Found</h4>
-            </div>
+                
+            </div><h4>Not Found</h4>
         </div>
     );
 }

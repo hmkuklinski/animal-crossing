@@ -1,157 +1,30 @@
 import {React} from "react";
-import BugList from "./BugList.js";
+import bugArray from "./bugData";
+import Bug from "./Bug";
+import FishNotFound from "./FishNotFound";
 
 export default function Bugs(){
-    const baseDir = "/bugs/";
-    const bugArray =[
-        {
-            name: "Common Butterfly",
-            imgSrc: baseDir + "common-butterfly.png"
-        },
-        {
-            name: "Yellow Butterfly",
-            imgSrc: baseDir + "yellow-butterfly.png"
-        },
-        {
-            name: "Tiger Butterfly",
-            imgSrc: baseDir + "tiger-butterfly.png"
-        },
-        {
-            name: "Great Purple Emperor",
-            imgSrc: baseDir + "great-purple-emperor.png"
-        },
-        {
-            name: "Darner Dragonfly",
-            imgSrc: baseDir + "darner-dragonfly.png"
-        },
-        {
-            name: "Grasshopper",
-            imgSrc: baseDir + "grasshopper.png"
-        },
-        {
-            name: "Ladybug",
-            imgSrc: baseDir + "ladybug.png"
-        },
-        {
-            name: "Mantis",
-            imgSrc: baseDir + "mantis.png"
-        },
-        {
-            name: "Long Locus",
-            imgSrc: baseDir + "long-locus.png"
-        },
-        {
-            name: "Cockroach",
-            imgSrc: baseDir + "cockroach.png"
-        },
-        {
-            name: "Wasp",
-            imgSrc: baseDir + "wasp.png"
-        },
-        {
-            name: "Firefly",
-            imgSrc: baseDir + "firefly.png"
-        },
-        {
-            name: "Citrus Long Horned Beetle",
-            imgSrc: baseDir + "citrus-long-horned-beetle.png"
-        },
-        {
-            name: "PondSkater",
-            imgSrc: baseDir + "pondskater.png"
-        },
-        {
-            name: "Pill Bug",
-            imgSrc: baseDir + "pillbug.png"
-        },
-        {
-            name: "Ant",
-            imgSrc: baseDir + "ant.png"
-        },
-        {
-            name: "Mosquito",
-            imgSrc: baseDir + "mosquito.png"
-        },
-        {
-            name: "Spider",
-            imgSrc: baseDir + "spider.png"
-        },
-        {
-            name:"Orchid Mantis",
-            imgSrc: baseDir + "orchid-mantis.png"
-        },
-        {
-            name: "Horned Elephant",
-            imgSrc: baseDir + "horned-elephant.png"
-        },
-        {
-            name: "Rajah Brooke's Birdwing",
-            imgSrc: baseDir + "rajah-brookes-birdwing.png"
-        },
-        {
-            name: "Tiger Beetle",
-            imgSrc: baseDir + "tiger-beetle.png"
-        },
-        {
-            name: "Paper kite butterfly",
-            imgSrc: baseDir + "paper-kite-butterfly.png"
-        },
-        {
-            name: "Man faced Stink Bug",
-            imgSrc: baseDir + "man-faced-stinkbug.png"
-        },
-        {
-            name: "Common Bluebottle",
-            imgSrc: baseDir + "common-bluebottle.png"
-        },
-        {
-            name: "Horned Dynastid",
-            imgSrc: baseDir + "horned-dynastid.png"
-        },
-        {
-            name: "Giant Stag",
-            imgSrc: baseDir + "giant-stag.png"
-        },
-        {
-            name: "Bagworm",
-            imgSrc: baseDir + "bagworm.png"
-        },
-        {
-            name: "Stinkbug",
-            imgSrc: baseDir + "stinkbug.png"
-        },
-        {
-            name: "Dung Beetle",
-            imgSrc: baseDir + "dung-beetle.png"
-        },
-        {
-            name: "Monach Butterfly",
-            imgSrc: baseDir + "monarch-butterfly.png"
-        },
-        {
-            name: "Moth",
-            imgSrc: baseDir + "moth.png"
-        },
-        {
-            name: "Lantern Fly",
-            imgSrc: baseDir + "lantern-fly.png"
-        },
-        {
-            name: "Walking Stick",
-            imgSrc: baseDir + "walking-stick.png"
-        },
-        {
-            name: "Tarantula",
-            imgSrc: baseDir + "tarantula.png"
-        },
-    ];
+
+    const foundBugs = bugArray.filter(bug => bug.status === "found");
+    const notFoundBugs = bugArray.filter(bug => bug.status !== "found");
 
     return(
-        <div>
-            <div className="title"><h1>Bugs</h1></div>
-            <BugList  bugInfo={bugArray} />
+        <div className="bugs-container">
+            <div className="title">
+                <h1>Bugs</h1>
+            </div>
+    
+            <div className="bug-list">
+                {foundBugs.map(bug=> (
+                    <Bug key={bug.name} name={bug.name} imgSrc={bug.imgSrc} />
+                ))}
+            </div>
+            <div className="bug-list">
+                {notFoundBugs.map(bug=> (
+                    <FishNotFound key={bug.name} name={bug.name} imageUrl={bug.imgSrc} />
+                ))}
+            </div>
         </div>
-        
     )
 }
 

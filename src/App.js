@@ -7,6 +7,7 @@ import Island from './island';
 import Fishes from './Fishes.js';
 import FishesPagination from './FishesPagination.js';
 import Bugs from './Bugs.js';
+import BugsPagination from './BugsPagination.js';
 import Photos from './Photos.js';
 import Message from './Message.js';
 import './App.css';
@@ -28,6 +29,7 @@ function App() {
   }, []);
 
   const fishPage = width < 462 ? <FishesPagination />  : <Fishes />;
+  const bugPage = width < 462 ? <BugsPagination /> : <Bugs />;
 
   // Function to toggle the display of options
   function displayOptions() {
@@ -113,7 +115,7 @@ function App() {
         <Route path="/player" element={<Island />} />
         <Route path="/flowers" element={<Flowers />} />
         <Route path="/fish" element={fishPage} />
-        <Route path="/bugs" element={<Bugs />} />
+        <Route path="/bugs" element={bugPage} />
         <Route path="/photos" element={<Photos />} />
         <Route path="/message" element={<Message />} />
       </Routes>

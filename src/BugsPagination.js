@@ -1,7 +1,8 @@
 import Bug from "./Bug.js";
 import React, {useState,useEffect} from "react";
+import bugArray from "./bugData.js";
 
-export default function BugList(props){
+export default function BugsPagination(){
     //takes in the bugList info from Bugs.js and creates a Bug component for each bug in list!
     // State for current bug group page
     const [bugPage, setBugPage] = useState(0);
@@ -47,11 +48,10 @@ export default function BugList(props){
     //for paging display
     const startIndex = bugPage * imagesPerPage;
     const endIndex = startIndex + imagesPerPage;
-    const bugList = props.bugInfo;
-    const displayedImages = bugList.slice(startIndex, endIndex);
+    const displayedImages = bugArray.slice(startIndex, endIndex);
 
     //get the total number of pages- round up the length of array/images per page:
-    const totalPages = Math.ceil(bugList.length/imagesPerPage);
+    const totalPages = Math.ceil(bugArray.length/imagesPerPage);
 
     //function to generate proper number of dots:
     function generateNavDots(){
@@ -77,6 +77,7 @@ export default function BugList(props){
     return(
         <div>
             <div className="all-bug-container">
+                <div className="title"><h1>Bugs</h1></div>
                 <div className="bug-list">
                     {displayedImages.map(function(bug) {
                     return <Bug name={bug.name} imgSrc={bug.imgSrc} />
